@@ -75,6 +75,11 @@ jobs:
     - name: Checkout
       uses: actions/checkout@main
 
+    - name: 修正脚本/配置换行符（防 Windows 上传产生 CRLF）
+      run: |
+        find "$GITHUB_WORKSPACE" -type f \( -name '*.sh' -o -name '*.config' \) -not -path '*/.git/*' -print0 \
+          | xargs -0 sed -i 's/\r$//'
+
     - name: 环境自检
       run: |
         echo "=========================================="
