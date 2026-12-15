@@ -65,9 +65,9 @@ runs:
         # 注意 2：24.04 用 libncurses5-dev 会通过 transitional package 装到
         #         libncurses-dev；将来被移除时改成 libncurses-dev 即可。
         #         上游 config 里 CONFIG_NCURSES 用的是 libncurses-dev 头文件，两者等价。
-        # 注意 3：clang / lld / llvm 用于 rtl9617c-wfo-firmware 从源码实时编译 Taroko MIPS32 固件。
+        # 注意 3：clang / lld / llvm 用于 rtl9617c-pe-offload 等包从源码实时编译 Taroko MIPS 固件。
 
-        # rtl9617c-pon-control（Rust OMCI）与 openwrt-fttr 需要 cargo + aarch64-unknown-linux-musl
+        # rtl9617c-pon-control（Rust OMCI）需要 cargo + aarch64-unknown-linux-musl
         export PATH="$HOME/.cargo/bin:/usr/share/rust/.cargo/bin:$PATH"
         if ! command -v rustup >/dev/null 2>&1; then
           echo "--- 安装 rustup 工具链 ---"

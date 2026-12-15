@@ -13,9 +13,9 @@
 name: Update Checker
 
 env:
-  # 跟随 lyq1996/rtl9617c-openwrt 上游；有新的提交时只发提醒，不自动触发构建
-  REPO_URL: https://github.com/lyq1996/rtl9617c-openwrt
-  REPO_BRANCH: refactor
+  # 跟随 crysister/rtl9617c-immortalwrt 主线；有新的提交时只发提醒，不自动触发构建
+  REPO_URL: https://github.com/crysister/rtl9617c-immortalwrt
+  REPO_BRANCH: master
 
 on:
   workflow_dispatch:
@@ -61,16 +61,10 @@ jobs:
 
     # ⚠ 这里刻意「不」发 repository_dispatch。
     #
-    # 原因：repository_dispatch 只能触发默认分支（main）上的 workflow，API 没有
-    # 指定 ref 的选项。而本仓库的三条分支是：
-    #   main          = 纯上游镜像 + 无插件（纯净基线）
-    #   for-zhangbin  = frpc + zerotier + homeproxy + gecoosac
-    #   for-maym      = homeproxy + tailscale-community
-    # 自动构建只可能打到 main，产出的是不带插件的固件，对你没实际用处；
-    # 反而每次上游更新都白烧一次 Actions 时长（main 一编就是 1 小时起）。
-    #
-    # 所以这里改成：检测到新提交 → 写 Summary + 打一条 ⚠️ warning 注解，
-    # 由人工去 Actions 页面手动挑分支触发 PonWrt Builder。
+    # 原因：repository_dispatch 只能触发默认分支上的 workflow，API 没有指定
+    # ref 的选项。每次上游更新都自动构建会白烧 Actions 时长（一次约 1 小时）。
+    # 所以这里只提醒：检测到新提交 → 写 Summary + 打一条 ⚠️ warning 注解，
+    # 由人工去 Actions 页面手动触发。
     - name: Save New Commit Hash
       if: steps.cacheHash.outputs.cache-hit != 'true'
       env:
@@ -89,7 +83,7 @@ jobs:
         COMMIT_SUBJECT: ${{ steps.getHash.outputs.subject }}
       run: |
         {
-          echo "## ⚠️ RTL9617C OpenWrt 上游有新的提交"
+          echo "## ⚠️ RTL9617C ImmortalWrt 上游有新的提交"
           echo ""
           echo "| 项 | 值 |"
           echo "| --- | --- |"
@@ -100,7 +94,7 @@ jobs:
           echo ""
           echo "本工作流只做提醒，不自动触发构建。请手动触发："
           echo ""
-          echo "- [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) — 选机型编译"
+          echo "- [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) — 编译 PT1500-H10"
           echo "- [Toolchain Builder](../../actions/workflows/toolchain-builder.yml) — 上游换了工具链版本时先编工具链"
         } >> "$GITHUB_STEP_SUMMARY"
 
