@@ -7,10 +7,10 @@
 #   1) 时区 Asia/Shanghai (CST-8)
 #   2) 校验 files/www/iptv.m3u8 是否被带入（只校验，不生成）
 #
-# 本仓库原则：**除下面这两项，其余全部保持 ponwrt 上游默认**。
+# 本仓库原则：**除下面这两项，其余全部保持 ImmortalWrt 主线默认**。
 #   - 不改默认 LAN 地址（上游 192.168.1.1）
 #   - 不改主机名（上游 OpenWrt）
-#   - 不改主题（ponwrt 用 ImmortalWrt 的 luci feeds，默认已是 argon）
+#   - 不改主题（配置里显式启用 luci-theme-argon）
 #   - 不加固件版本后缀（保持上游 DISTRIB_DESCRIPTION 原样）
 #
 # 想改其中任何一项时，在对应位置显式加回改写逻辑即可。
