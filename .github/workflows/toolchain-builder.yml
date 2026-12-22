@@ -37,7 +37,7 @@ permissions:
 env:
   REPO_URL: https://github.com/crysister/rtl9617c-immortalwrt
   REPO_BRANCH: master
-  SOC: rtl9617c
+  SOC: taurus
   PROFILE: youhua_pt1500_h10_2p5g
   FORCE_REBUILD: ${{ github.event.inputs.force_rebuild || 'false' }}
   TZ: Asia/Shanghai
@@ -72,7 +72,7 @@ jobs:
         echo "Runner  : $(lsb_release -ds 2>/dev/null || echo unknown)"
         echo "=========================================="
         case "${SOC}" in
-          rtl9617c) ;;
+          taurus) ;;
           *) echo "::error::不支持的 SoC: ${SOC}"; exit 1 ;;
         esac
         if [ ! -e "configs/${PROFILE}.config" ]; then
