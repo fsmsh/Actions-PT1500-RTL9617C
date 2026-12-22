@@ -6,9 +6,9 @@
 [`crysister/rtl9617c-immortalwrt`](https://github.com/crysister/rtl9617c-immortalwrt) 的 `master` 分支。
 软件包只使用：
 
-- 主线默认包（`include/target.mk` + `target/linux/rtl9617c/Makefile` + 机型 `DEVICE_PACKAGES`）
+- 主线默认包（`include/target.mk` + `target/linux/taurus/Makefile` + 机型 `DEVICE_PACKAGES`）
 - [`crysister/rtl9617c-packages`](https://github.com/crysister/rtl9617c-packages)（`main`）
-- 主线 `feeds.conf.default` 已内置的 [`crysister/rtl9617c-toys`](https://github.com/crysister/rtl9617c-toys)（`main`，仅用于状态页温度挂件）
+- 主线 `feeds.conf.default` 已内置的 [`crysister/rtl9617c-toys`](https://github.com/crysister/rtl9617c-toys)（`main`，用于状态页温度挂件）
 
 不引入任何第三方 feed 或第三方插件。
 
@@ -28,7 +28,7 @@
 - PON / PE / QoS-v2：`luci-app-rtl9617c-pon`（含中文包）、`luci-app-rtl9617c-pe`（含中文包）、`luci-app-rtl9617c-qos-v2`（含中文包，DPI 模块默认随包带入）
 - 电话口：`luci-app-rtl9617c-fxs`（含中文包）、`rtl9617c-fxs-h248`、`kmod-rtl9617c-fxs`、`rtl9617c-fxs-tools`
 - IPTV：`luci-app-rtl9617c-iptv-v2`（含中文包），自动依赖 `rtl9617c-iptv-m2u-joiner`、`rtl9617c-iptv-msd`、`rtp2httpd`、`msd_lite`、`udpxy`、`omcproxy`
-- 状态页温度：`luci-app-rtl9617c-status-temp`（`rtl9617c_toys` feed）
+- 状态页增强：`luci-app-rtl9617c-status-temp`（温度行，来自 `rtl9617c_toys` feed）
 - LuCI 基础：`luci`、`uhttpd`、`uhttpd-mod-ubus`、`luci-mod-system`、`luci-theme-argon` 及 base / firewall / package-manager 中文语言包
 - SFTP：`openssh-sftp-server`（主线 ImmortalWrt packages feed，配合默认 Dropbear 提供 SFTP 文件传输）
 
@@ -68,7 +68,7 @@ Actions → **Toolchain Builder** → **Run workflow**，只可选 `force_rebuil
 
 | 路径 | 作用 |
 |---|---|
-| `.github/workflows/openwrt-builder.yml` | 固件构建（固定 `rtl9617c` / `youhua_pt1500_h10_2p5g`） |
+| `.github/workflows/openwrt-builder.yml` | 固件构建（固定 `taurus` / `youhua_pt1500_h10_2p5g`） |
 | `.github/workflows/toolchain-builder.yml` | 工具链构建与缓存 |
 | `.github/workflows/update-checker.yml` | 上游提交巡检 |
 | `.github/actions/build-env/action.yml` | 宿主机编译环境（含 clang/lld/llvm、Rust musl target） |
